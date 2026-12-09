@@ -29,10 +29,18 @@ connected (and isn't indexed) and tries again every minute once the site runs.
 
 The full guide, hosting notes and fixes for setup errors: <https://docs.visibility.so/nextjs-blog>.
 
+## Screenshots
+
+| Light | Dark |
+|---|---|
+| ![Blog, light](docs/screenshots/blog-light.png) | ![Blog, dark](docs/screenshots/blog-dark.png) |
+
 ## What's inside
 
 - `app/blog/…`: the blog pages, tag pages, sitemap and RSS, written by `npx @visibility-so/next-blog init`.
 - `app/api/visibility/…`: the signed routes Visibility uses to check the site and refresh changed pages.
+- `app/globals.css`: the site's light and dark theme (CSS variables, follows the system setting). The blog's CSS
+  takes its colours from these.
 - `next.config.ts`: one image pattern for the blog's images on Visibility.
 
 Change the layout and styles as you like. To update the blog files to a newer kit, run
