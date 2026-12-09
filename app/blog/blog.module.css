@@ -1,0 +1,53 @@
+/* Visibility Next.js Blog: plain CSS, no framework. Change it to match your site. */
+.blog { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 4rem; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.65; color: #1f2328; }
+.title { font-size: 2rem; line-height: 1.2; margin: 0 0 1.5rem; }
+.list { list-style: none; padding: 0; margin: 0; display: grid; gap: 2rem; }
+.card { margin: 0; }
+.cover { width: 100%; height: auto; border-radius: 0.5rem; display: block; margin-bottom: 0.75rem; }
+.cardTitle { font-size: 1.35rem; line-height: 1.3; margin: 0 0 0.25rem; }
+.cardTitle a { color: inherit; text-decoration: none; }
+.cardTitle a:hover { text-decoration: underline; }
+.meta { color: #59636e; font-size: 0.9rem; margin: 0 0 0.5rem; }
+.excerpt { margin: 0; }
+.pager { display: flex; justify-content: space-between; margin-top: 2.5rem; }
+.article h1 { font-size: 2.1rem; line-height: 1.2; margin: 0 0 0.5rem; }
+.body { overflow-wrap: anywhere; }
+.body img { max-width: 100%; height: auto; border-radius: 0.4rem; }
+.body pre { overflow-x: auto; padding: 0.75rem; background: #f6f8fa; border-radius: 0.4rem; }
+.body table { display: block; overflow-x: auto; border-collapse: collapse; }
+.body th, .body td { border: 1px solid #d1d9e0; padding: 0.35rem 0.6rem; }
+.body blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid #d1d9e0; color: #59636e; }
+.tags { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 2rem 0 0; }
+.tags a { display: inline-block; padding: 0.15rem 0.65rem; border-radius: 999px; background: #eef1f4; color: inherit; text-decoration: none; font-size: 0.875rem; }
+@media (prefers-color-scheme: dark) {
+  .blog { color: #e6edf3; }
+  .meta, .body blockquote { color: #9198a1; }
+  .body pre { background: #151b23; }
+  .tags a { background: #212830; }
+}
+
+/* Visibility's preview banner (only in draft mode). */
+.preview {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  margin: 0 0 1rem;
+  padding: 0.6rem 1rem;
+  background: #fff4d6;
+  color: #3d2e00;
+  border-bottom: 1px solid #e8d49a;
+  font: 600 0.95rem/1.4 system-ui, sans-serif;
+}
+.preview a { color: inherit; margin-left: 0.5rem; }
+
+/* Related articles (up to 3, chosen by Visibility). */
+.related {
+  max-width: 42rem;
+  margin: 2.5rem auto 0;
+  padding: 1.25rem 0 0;
+  border-top: 1px solid #e5e7eb;
+}
+.related h2 { font-size: 1.15rem; margin: 0 0 0.75rem; }
+.related ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+.related a { font-weight: 600; }
+.related p { margin: 0.25rem 0 0; color: #4b5563; font-size: 0.95rem; }

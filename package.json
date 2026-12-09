@@ -1,0 +1,24 @@
+{
+  "name": "nextjs-blog-starter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A Next.js 16 site with a blog written and hosted by Visibility.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node test/build-against-mock.mjs"
+  },
+  "dependencies": {
+    "@visibility-so/next-blog": "^1.0.4",
+    "next": "16.5.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1",
+    "@types/react": "19.2.2",
+    "typescript": "5.9.3"
+  }
+}
