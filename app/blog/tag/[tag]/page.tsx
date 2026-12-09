@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isData } from "@visibility-so/next-blog";
 import styles from "../../blog.module.css";
 import { blog, BLOG_PATH, getTag } from "../../../../lib/visibility-blog";
-import { PostListView } from "../../list";
+import { BlogNotice, PostListView } from "../../list";
 
 type Props = { params: Promise<{ tag: string }> };
 
@@ -24,6 +24,7 @@ export default async function TagIndex({ params }: Props) {
   const r = await load(tag);
   return (
     <main>
+      <BlogNotice notice={blog.notice()} />
       <h1 className={styles.title}>{r.tag.name}</h1>
       <PostListView posts={r.data} page={1} nextPage={null} base={`${BLOG_PATH}/tag/${r.tag.slug}`} />
     </main>

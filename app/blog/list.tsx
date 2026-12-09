@@ -6,6 +6,21 @@ import { BLOG_PATH } from "../../lib/visibility-blog";
 
 const date = (iso: string) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
+/**
+ * Shown while the blog has no real articles: sample articles (no VISIBILITY_BLOG_KEY yet), or a build that couldn't
+ * read them from Visibility. Those pages are kept out of search engines (React puts the meta tag in <head>).
+ * Pass `blog.notice()` after the page has read the blog.
+ */
+export function BlogNotice({ notice: n }: { notice: { text: string; href: string } | null }) {
+  if (!n) return null;
+  return (
+    <>
+      <meta name="robots" content="noindex, nofollow" />
+      <p role="status" className={styles.notice}>{n.text} <a href={n.href}>How to connect</a></p>
+    </>
+  );
+}
+
 /** The article list (page 1, page n, a tag). */
 export function PostListView({ posts, page, nextPage, base }: { posts: PostSummary[]; page: number; nextPage: number | null; base: string }) {
   return (

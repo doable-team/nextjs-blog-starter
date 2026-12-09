@@ -6,7 +6,8 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
 /** RSS 2.0, the 50 newest articles, absolute links from SITE_URL. */
 export async function GET() {
   const r = await listPosts(1);
-  const posts = isData(r) ? r.data : [];
+  // Sample articles (no key yet) are never in the feed.
+  const posts = isData(r) && blog.mode !== "sample" ? r.data : [];
   const home = blog.url(BLOG_PATH);
   const items = posts.map((p) => {
     const link = blog.url(p.path);
