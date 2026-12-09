@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { isData } from "@visibility-so/next-blog";
 import styles from "../../blog.module.css";
 import { blog, BLOG_PATH, listPosts } from "../../../../lib/visibility-blog";
-import { PostListView } from "../../list";
+import { BlogNotice, PostListView } from "../../list";
 
 type Props = { params: Promise<{ page: string }> };
 
@@ -20,6 +20,7 @@ export default async function BlogPage({ params }: Props) {
   if (!isData(r) || r.data.length === 0) notFound();
   return (
     <main>
+      <BlogNotice notice={blog.notice()} />
       <h1 className={styles.title}>Blog · page {n}</h1>
       <PostListView posts={r.data} page={n} nextPage={r.next_page} base={BLOG_PATH} />
     </main>

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
+import { blog } from "../lib/visibility-blog";
 
+// The address comes from SITE_URL (on Vercel, before it is set: the project's own address).
 export default function robots(): MetadataRoute.Robots {
-  const site = process.env.SITE_URL ?? "https://example.com";
-  return { rules: { userAgent: "*", allow: "/" }, sitemap: [`${site}/blog/sitemap.xml`] };
+  return { rules: { userAgent: "*", allow: "/" }, sitemap: [blog.url("/blog/sitemap.xml")] };
 }

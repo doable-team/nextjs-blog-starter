@@ -5,6 +5,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { isGone, isNotFound, isRedirect, jsonLd, type Post } from "@visibility-so/next-blog";
 import { cookies, draftMode } from "next/headers";
 import styles from "../blog.module.css";
+import { BlogNotice } from "../list";
 import { blog, BLOG_PATH, getPost } from "../../../lib/visibility-blog";
 
 // Each article renders on its first visit, then stays cached. (Never dynamicParams = false: that 404s articles published after the build.)
@@ -61,6 +62,7 @@ export default async function Article({ params }: Props) {
       {(post as Post & { preview?: boolean }).preview && (
         <p role="status" className={styles.preview}>Preview: not published yet. <a href="/api/visibility/preview/exit">Exit preview</a></p>
       )}
+      <BlogNotice notice={blog.notice()} />
       <article className={styles.article}>
         <h1>{post.title}</h1>
         <p className={styles.meta}>
