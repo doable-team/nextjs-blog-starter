@@ -20,7 +20,7 @@ Visibility; this site shows it at `/blog` on your own domain, with its sitemap a
 
 4. Back in Visibility, press Check now. Once it says Connected, approved articles appear on your site within seconds.
 
-The full guide, hosting notes and fixes for setup errors: <https://app.visibility.so/docs/nextjs-blog>.
+The full guide, hosting notes and fixes for setup errors: <https://docs.visibility.so/nextjs-blog>.
 
 ## What's inside
 
